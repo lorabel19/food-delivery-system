@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KusinaExpress | Wireframe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #e0e0e0;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #999;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #333;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: #333;
+      margin: 0 5px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: #ccc;
+    }
+
+    .auth-button {
+      margin-left: 20px;
+      border-left: 1px solid #999;
+      padding-left: 15px;
+    }
+
+    .auth-button a {
+      background: #fff;
+      border: 1px solid #999;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+      font-weight: bold;
+    }
+
+    .auth-button a:hover {
+      background: #333;
+      color: #fff;
+    }
+
+    .hero {
+      background: #ddd;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      border-bottom: 2px solid #ccc;
+    }
+
+    .hero h2, .hero p {
+      background: #fff;
+      padding: 10px 20px;
+      border: 1px dashed #999;
+      margin: 10px 0;
+    }
+
+    section {
+      padding: 40px;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      background: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #ccc;
+    }
+
+    .featured, .promotions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px dashed #aaa;
+      border-radius: 10px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card img {
+      width: 80%;
+      height: 120px;
+      background: #ccc;
+      border: 1px solid #999;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      background: #eee;
+      padding: 5px 10px;
+      width: 80%;
+      border: 1px dashed #999;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      background: #f9f9f9;
+      padding: 8px;
+      width: 90%;
+      border: 1px dashed #ccc;
+      font-size: 14px;
+    }
+
+    /* About Us */
+    .about {
+      background: #fff;
+      border-top: 2px solid #ccc;
+      border-bottom: 2px solid #ccc;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      padding: 20px;
+      border: 1px dashed #aaa;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #e0e0e0;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid #999;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>KusinaExpress</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="#">Cart</a>
+      <a href="#">Order</a>
+      <a href="#">Contact</a>
+      <a href="#about">About Us</a>
+
+      <div class="auth-button">
+  <a href="{% url 'login' %}">Login / Sign Up</a>
+</div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to KusinaExpress</h2>
+    <p>Your favorite local meals, delivered fast and fresh.</p>
+  </section>
+
+  <section>
+    <h2 class="section-title">Featured Dishes</h2>
+    <div class="featured">
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Adobo</h3>
+        <p>Classic Filipino dish served with rice.</p>
+      </div>
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Sinigang</h3>
+        <p>Sour tamarind soup with pork or shrimp.</p>
+      </div>
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Kare-Kare</h3>
+        <p>Peanut stew with oxtail and vegetables.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Promotions & Deals</h2>
+    <div class="promotions">
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Meal Combo</h3>
+        <p>Enjoy combo meals at a discounted price!</p>
+      </div>
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Free Delivery</h3>
+        <p>Get free delivery for orders above ₱500.</p>
+      </div>
+      <div class="card">
+        <img alt="Placeholder">
+        <h3>Student Discount</h3>
+        <p>10% off for students! Just present your ID.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 KusinaExpress | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

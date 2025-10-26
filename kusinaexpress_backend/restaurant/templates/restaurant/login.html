@@ -1,0 +1,107 @@
+{% load socialaccount %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KusinaExpress | Login / Sign Up</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: #f4f4f4; color: #333; }
+
+  /* Header */
+  header { background: #e0e0e0; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #999; position: sticky; top: 0; z-index: 1000; }
+  header h1 { font-size: 24px; color: #333; }
+  nav { display: flex; align-items: center; gap: 10px; }
+  nav a { color: #333; margin: 0 5px; text-decoration: none; font-weight: bold; padding: 6px 12px; border-radius: 6px; transition: background 0.3s; }
+  nav a:hover { background: #ccc; }
+  .auth-button { margin-left: 20px; border-left: 1px solid #999; padding-left: 15px; }
+  .auth-button a { background: #fff; border: 1px solid #999; padding: 6px 12px; border-radius: 6px; transition: background 0.3s, color 0.3s; font-weight: bold; }
+  .auth-button a:hover { background: #333; color: #fff; }
+
+  /* Main Split Screen */
+  main { display: flex; width: 90%; max-width: 1200px; height: 80vh; margin: 40px auto; flex: 1; }
+  .left-side { flex: 3; background: #ccc; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 28px; color: #555; }
+  .right-side { flex: 2; display: flex; justify-content: center; align-items: center; background: #f4f4f4; }
+
+  /* Login/Sign Up Container */
+  .auth-container { background: #fff; padding: 60px; border-radius: 12px; border: 2px dashed #999; width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; }
+  h2 { margin-bottom: 20px; background: #eee; padding: 12px 0; border: 1px dashed #999; width: 100%; text-align: center; }
+  .role-selection { display: flex; width: 100%; margin-bottom: 25px; }
+  .role-selection button { flex: 1; padding: 12px 0; border: 1px solid #999; background: #eee; font-weight: bold; cursor: pointer; }
+  .role-selection button:first-child { border-radius: 6px 0 0 6px; border-right: none; }
+  .role-selection button:last-child { border-radius: 0 6px 6px 0; }
+  .role-selection button.active { background: #333; color: #fff; border-color: #333; }
+
+  form { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+  input { width: 100%; padding: 12px; border: 1px solid #999; border-radius: 6px; font-size: 16px; }
+  button.submit-btn { width: 100%; padding: 12px; background: #333; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  button.submit-btn:hover { background: #555; }
+
+  /* Google Login */
+  .google-login { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; padding: 12px; border: 1px solid #999; border-radius: 6px; cursor: pointer; background: #fff; width: 100%; text-decoration: none; color: #333; font-weight: bold; }
+  .google-login img { width: 22px; height: 22px; }
+
+  .switch-auth { margin-top: 18px; font-size: 14px; text-align: center; }
+  .switch-auth a { color: #333; text-decoration: none; font-weight: bold; }
+  .switch-auth a:hover { text-decoration: underline; }
+
+  footer { background: #e0e0e0; text-align: center; padding: 20px; border-top: 2px solid #999; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KusinaExpress</h1>
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="#">Menu</a>
+    <a href="#">Cart</a>
+    <a href="#">Order</a>
+    <a href="#">Contact</a>
+    <div class="auth-button">
+      <a href="{% url 'login' %}">Login / Sign Up</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="left-side">IMAGE</div>
+
+  <div class="right-side">
+    <div class="auth-container">
+      <h2>Login</h2>
+
+      <div class="role-selection">
+        <button id="user-role" class="active">User</button>
+        <button id="admin-role">Admin</button>
+      </div>
+
+      <!-- Regular Login Form -->
+      <form method="POST" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        <input type="email" name="login" placeholder="Email">
+        <input type="password" name="password" placeholder="Password">
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+
+      <!-- Google Login Button -->
+      <a href="{% provider_login_url 'google' %}" class="google-login">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo">
+        <span>Login with Google</span>
+      </a>
+
+      <div class="switch-auth">
+        Don't have an account? <a href="{% url 'account_signup' %}">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 KusinaExpress | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
